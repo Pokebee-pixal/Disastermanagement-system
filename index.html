@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sikkim Weather Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sikkim Weather Map</h1>
+        <p>Double-click on any location to view detailed real-time weather information</p>
+        <div id="alert-banner" class="hidden">
+            <span class="alert-icon">⚠️</span>
+            <span id="alert-message">Heavy rainfall alerts active</span>
+            <span id="alert-count" class="alert-badge">0</span>
+        </div>
+    </header>
+    
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+    
+    <div id="alerts-panel" class="hidden">
+        <div class="alerts-header">
+            <h3>Government SOS Alerts</h3>
+            <span class="close-alerts">&times;</span>
+        </div>
+        <div id="alerts-list">
+            <!-- Alert items will be added here dynamically -->
+        </div>
+    </div>
+
+    <div id="weather-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="location-name">Location Name</h2>
+            <div id="weather-details">
+                <div class="weather-row">
+                    <div class="weather-icon"></div>
+                    <div class="weather-info">
+                        <p id="temperature">Temperature: --°C</p>
+                        <p id="weather-condition">Condition: --</p>
+                        <p id="humidity">Humidity: --%</p>
+                        <p id="wind-speed">Wind: -- km/h</p>
+                        <p id="precipitation">Precipitation: -- mm</p>
+                    </div>
+                </div>
+                <div class="forecast-container">
+                    <h3>3-Day Forecast</h3>
+                    <div id="forecast" class="forecast-row"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+header {
+    background-color: #1a73e8;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+}
+
+/* Alert banner styles */
+#alert-banner {
+    background-color: #ff9800;
+    color: white;
+    padding: 8px 15px;
+    margin-top: 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#alert-banner:hover {
+    background-color: #f57c00;
+}
+
+#alert-banner.hidden {
+    display: none;
+}
+
+.alert-icon {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.alert-badge {
+    background-color: #d32f2f;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+#map-container {
+    width: 100%;
+    height: calc(100vh - 100px);
+    padding: 20px;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover {
+    color: #333;
+}
+
+#location-name {
+    margin-bottom: 15px;
+    color: #1a73e8;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.weather-row {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.weather-icon {
+    width: 100px;
+    height: 100px;
+    margin-right: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.weather-info p {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.forecast-container h3 {
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.forecast-row {
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;
+}
+
+.forecast-item {
+    flex: 0 0 auto;
+    width: 120px;
+    padding: 10px;
+    text-align: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.forecast-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Custom marker styles */
+.city-marker {
+    background-color: #1a73e8;
+    border-radius: 50%;
+    border: 2px solid white;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.weather-marker {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Loading indicator */
+.loading {
+    text-align: center;
+    padding: 20px;
+    font-size: 18px;
+    color: #666;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.error {
+    text-align: center;
+    padding: 15px;
+    color: #d32f2f;
+    background-color: #ffebee;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Danger sign styling */
+.danger-sign {
+    width: 24px;
+    height: 24px;
+    background-image: url('danger-icon.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    z-index: 1000;
+}
+
+.danger-icon {
+    background: transparent;
+    border: none;
+}
+
+/* Alerts panel styles */
+#alerts-panel {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    width: 300px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 900;
+    max-height: 60vh;
+    overflow-y: auto;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+#alerts-panel.hidden {
+    display: none;
+}
+
+.alerts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #1a73e8;
+    color: white;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.close-alerts {
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.close-alerts:hover {
+    color: #f0f0f0;
+}
+
+#alerts-list {
+    padding: 10px;
+}
+
+.alert-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-location {
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+.alert-rainfall {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.alert-time {
+    font-size: 12px;
+    color: #666;
+    align-self: flex-end;
+}
+
+.alert-status {
+    font-size: 12px;
+    color: #1a73e8;
+    margin-top: 5px;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    #map-container {
+        height: calc(100vh - 80px);
+        padding: 10px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 5% auto;
+    }
+    
+    .weather-row {
+        flex-direction: column;
+    }
+    
+    .weather-icon {
+        margin: 0 auto 15px;
+    }
+    
+    .weather-info {
+        text-align: center;
+    }
+}
+
+.heavy-rainfall-warning {
+    color: #d32f2f;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.sos-button {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.sos-button:hover {
+    background-color: #b71c1c;
+}
